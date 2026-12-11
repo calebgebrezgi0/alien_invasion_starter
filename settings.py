@@ -63,6 +63,7 @@ class Settings:
         self.normal_bullet_amount = 5
         self.rapid_bullet_speed = 14
         self.rapid_bullet_amount = 10
+        self.firing_mode = 'Normal'
 
         self.normal_fire_delay = 400  
         self.rapid_fire_delay = 100

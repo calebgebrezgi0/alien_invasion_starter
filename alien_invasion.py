@@ -122,6 +122,7 @@ class AlienInvasion:
         self.settings.initialize_dynamic_settings()
         self.game_stats.reset_stats()
         self.HUD.update_scores()
+        self.HUD._update_mode()
         self._reset_level()
         self.ship._center_ship()
         self.game_active = True
@@ -198,10 +199,14 @@ class AlienInvasion:
             self.settings.bullet_speed = self.settings.normal_bullet_speed
             self.settings.bullet_amount = self.settings.normal_bullet_amount
             self.settings.fire_delay = self.settings.normal_fire_delay
+            self.settings.firing_mode = 'Normal'
+            self.HUD._update_mode()
         elif event.key == pygame.K_2:
             self.settings.bullet_speed = self.settings.rapid_bullet_speed
             self.settings.bullet_amount = self.settings.rapid_bullet_amount
             self.settings.fire_delay = self.settings.rapid_fire_delay
+            self.settings.firing_mode = 'Rapid'
+            self.HUD._update_mode()
         elif event.key == pygame.K_q:
             self.running = False
             # self.game_stats.save_scores()
