@@ -103,12 +103,13 @@ class AlienInvasion:
             self.HUD._update_level()
 
     def _check_game_status(self):
-    
-        if self.game_stats.ships_left > 0:
+        # if self.game_stats.ships_left > 0:
+        if self.game_stats.ships_left > 1:
             self.game_stats.ships_left -= 1
             self._reset_level()
             sleep(0.5)
         else:
+            self.game_stats.ships_left = 0
             self.game_active = False
     
     
