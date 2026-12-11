@@ -15,7 +15,7 @@ from arsenal import Arsenal
 # from alien import Alien
 from alien_fleet import AlienFleet
 from time import sleep
-# from button import Button
+from button import Button
 from hud import HUD
 
 class AlienInvasion:
@@ -57,10 +57,10 @@ class AlienInvasion:
         # self.alien_fleet.create_fleet()
 
 
-        # self.play_button = Button(self, 'Play')
-        # self.game_active = False
-        self.game_active = True  # [M1] start playing right away, no Play button yet
-        pygame.mouse.set_visible(False)  # [M1] hide the mouse since there is no button
+        self.play_button = Button(self, 'Play')
+        self.game_active = False
+        # self.game_active = True  # start playing right away, no Play button yet
+        # pygame.mouse.set_visible(False)  # hide the mouse since there is no button
     
     def run_game(self):
         """Run the main game loop."""
@@ -118,14 +118,14 @@ class AlienInvasion:
         self.alien_fleet.fleet.empty()
         self.alien_fleet.create_fleet()
 
-    # def restart_game(self):
-    #     self.settings.initialize_dynamic_settings()
-    #     self.game_stats.reset_stats()
-    #     self.HUD.update_scores()
-    #     self._reset_level()
-    #     self.ship._center_ship()
-    #     self.game_active = True
-    #     pygame.mouse.set_visible(False)
+    def restart_game(self):
+        self.settings.initialize_dynamic_settings()
+        self.game_stats.reset_stats()
+        self.HUD.update_scores()
+        self._reset_level()
+        self.ship._center_ship()
+        self.game_active = True
+        pygame.mouse.set_visible(False)
 
     def update_screen(self):
         """Draw the background and ship, then refresh the display."""
@@ -134,9 +134,9 @@ class AlienInvasion:
         self.alien_fleet.draw()
         self.HUD.draw()
 
-        # if not self.game_active:
-        #     self.play_button.draw()
-        #     pygame.mouse.set_visible(True)
+        if not self.game_active:
+            self.play_button.draw()
+            pygame.mouse.set_visible(True)
 
         pygame.display.flip()
 
@@ -152,13 +152,14 @@ class AlienInvasion:
                 self._check_keydown_events(event)
             elif event.type == pygame.KEYUP:
                 self._check_keyup_events(event)
-            # elif event.type == pygame.MOUSEBUTTONDOWN:
-            #     self._check_button_clicked()
+            elif event.type == pygame.MOUSEBUTTONDOWN:
+                 self._check_button_clicked()
 
-    # def _check_button_clicked(self):
-    #     mouse_pos = pygame.mouse.get_pos()
-    #     if self.play_button.check_clicked(mouse_pos):
-    #         self.restart_game()
+    def _check_button_clicked(self):
+        mouse_pos = pygame.mouse.get_pos()
+        # if self.play_button.check_clicked(mouse_pos):
+        if not self.game_active and self.play_button.check_clicked(mouse_pos):
+            self.restart_game()
 
 
 
