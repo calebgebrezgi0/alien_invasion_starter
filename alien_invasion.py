@@ -16,7 +16,7 @@ from arsenal import Arsenal
 from alien_fleet import AlienFleet
 from time import sleep
 # from button import Button
-# from hud import HUD
+from hud import HUD
 
 class AlienInvasion:
     """Main game class that manages the window, game loop, and input."""
@@ -39,7 +39,7 @@ class AlienInvasion:
             )
 
         self.game_stats = GameStats(self)
-        # self.HUD = HUD(self)
+        self.HUD = HUD(self)
         self.running = True
         self.clock = pygame.time.Clock()
 
@@ -91,16 +91,16 @@ class AlienInvasion:
         if collisions:
             self.impact_sound.play()
             self.impact_sound.fadeout(500)
-    #         self.game_stats.update(collisions)
-    #         self.HUD.update_scores()
+            self.game_stats.update(collisions)
+            self.HUD.update_scores()
     
         if self.alien_fleet.check_destroyed_status():
             self._reset_level()
             self.settings.increase_difficulty()
-    #         # update game stats level
-    #         self.game_stats.update_level()
-    #         # update HUD view
-    #         self.HUD._update_level()
+            # update game stats level
+            self.game_stats.update_level()
+            # update HUD view
+            self.HUD._update_level()
 
     def _check_game_status(self):
     
@@ -131,7 +131,7 @@ class AlienInvasion:
         self.screen.blit(self.bg, (0, 0))
         self.ship.draw()
         self.alien_fleet.draw()
-        # self.HUD.draw()
+        self.HUD.draw()
 
         # if not self.game_active:
         #     self.play_button.draw()
